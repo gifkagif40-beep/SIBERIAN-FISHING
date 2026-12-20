@@ -11,7 +11,8 @@ import unreal
 LEVEL_PATH = "/Game/Maps/L_WinterLake_Blockout"
 
 def load_mesh(path):
-    mesh = unreal.EditorAssetLibrary.load_asset(path)
+    asset_subsystem = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
+    mesh = asset_subsystem.load_asset(path)
     if not mesh:
         raise RuntimeError("Could not load engine mesh: " + path)
     return mesh
