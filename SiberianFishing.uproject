@@ -1,0 +1,9 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "Games",
+  "Description": "Siberian Fishing - realistic winter ice fishing simulator",
+  "Modules": [
+    { "Name": "SiberianFishing", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}
