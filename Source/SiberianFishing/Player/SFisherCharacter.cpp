@@ -3,7 +3,7 @@
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
-#include "GameFramework/InputSettings.h"
+#include "../Interaction/SFInteractable.h"
 
 ASFisherCharacter::ASFisherCharacter()
 {
@@ -41,6 +41,7 @@ void ASFisherCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
     PlayerInputComponent->BindAxis("MoveRight", this, &ASFisherCharacter::MoveRight);
     PlayerInputComponent->BindAxis("Turn", this, &ASFisherCharacter::Turn);
     PlayerInputComponent->BindAxis("LookUp", this, &ASFisherCharacter::LookUp);
+    PlayerInputComponent->BindAction("Interact", IE_Pressed, this, &ASFisherCharacter::Interact);
 }
 
 void ASFisherCharacter::MoveForward(float Value)
@@ -67,4 +68,27 @@ void ASFisherCharacter::Turn(float Value)
 void ASFisherCharacter::LookUp(float Value)
 {
     AddControllerPitchInput(Value);
+}
+
+void ASFisherCharacter::Interact()
+{
+    if (!FirstPersonCamera)
+    {
+        return;
+    }
+
+    const FVector Start = FirstPersonCamera->GetComponentLocation();
+    const FVector End = Start + FirstPersonCamera->GetForwardVector() * 250.0f;
+
+    FHitResult Hit;
+    FCollisionQueryParams QueryParams(SCENE_QUERY_STAT(SFisherInteraction), false, this);
+
+    if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, QueryParams))
+    {
+        AActor* TargetActor = Hit.GetActor();
+        if (IsValid(TargetActor) && TargetActor->GetClass()->ImplementsInterface(USFInteractable::StaticClass()))
+        {
+            ISFInteractable::Execute_Interact(TargetActor, this);
+        }
+    }
 }
