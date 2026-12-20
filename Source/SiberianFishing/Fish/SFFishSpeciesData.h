@@ -4,6 +4,10 @@
 #include "Engine/PrimaryDataAsset.h"
 #include "SFFishSpeciesData.generated.h"
 
+class UStaticMesh;
+class USkeletalMesh;
+class UAnimSequence;
+
 UENUM(BlueprintType)
 enum class ESFWaterbodyType : uint8
 {
