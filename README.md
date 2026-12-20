@@ -1,29 +1,44 @@
 # SIBERIAN FISHING
 
-A realistic winter ice-fishing simulator for Windows.
+Реалистичный симулятор зимней рыбалки на сибирских водоёмах для Windows.
 
-## Project direction
-- Engine: Unreal Engine 5 (C++ project scaffold; target UE 5.4 initially).
-- Platforms: Windows 10/11.
-- Modes: single-player and online co-op/multiplayer.
-- Performance target: scalable settings, including a low-end profile for Radeon RX 470-class GPUs and 8 GB RAM.
-- Language: Russian-first UI.
+## Направление проекта
+- Движок: Unreal Engine 5.9.
+- Платформа: Windows 10/11.
+- Режимы: одиночная игра и совместная сетевая рыбалка.
+- Целевое тестовое железо: Radeon RX 470 и 8 ГБ ОЗУ.
+- Интерфейс: в первую очередь русский.
+- Blender MCP не является обязательной частью разработки.
 
-## Planned systems
-1. First-person player controller and a compact, polished winter lake vertical slice.
-2. Ice fishing: auger holes, rods, tackle, bait, bite detection and fish fighting.
-3. Fish species, size/weight simulation, catch journal and records.
-4. Shops for tackle, lures, bait, clothing and equipment; fish sale and progression economy.
-5. Local save system for progression, inventory, settings and player state.
-6. Graphics menu with individual quality controls, resolution, display mode, frame cap, VSync, FOV, brightness and saved preferences.
-7. Online friends, invites, private sessions and shared fishing. Online persistence and anti-cheat will be designed separately from local saves.
-8. Weather, snow, wind, time of day, cold exposure, tent and campfire systems.
+## Основные системы
+1. Реалистичный зимний водоём: лёд, снег, берег, хвойный лес, туман и погода.
+2. Вид от первого лица, передвижение и взаимодействие.
+3. Ледобур, лунки, удочки, снасти, наживки, поклёвка и вываживание.
+4. Рыбы разных видов, размеров и поведения.
+5. Журнал уловов, рекорды, магазины, инвентарь и экономика.
+6. Локальные сохранения прогресса и настроек.
+7. Настраиваемая графика с низким профилем для RX 470.
+8. В дальнейшем — друзья, приглашения, приватные комнаты и совместная рыбалка.
+9. Погода, снегопад, ветер, время суток, холод, палатка, костёр и транспорт.
 
-## Build status
-This repository currently contains the initial Unreal project scaffold and design notes. It is **not yet a playable build**. Building requires Unreal Engine 5.4 and the matching Visual Studio C++ toolchain on a Windows build machine.
+## Статус разработки
+Репозиторий содержит документацию и редакторские прототипные скрипты. Полноценный игровой проект Unreal, подтверждённая сборка и готовый EXE пока не представлены. Не считать документацию или блок-аут готовой игрой.
 
-## First milestone
-Create a small playable vertical slice: one frozen lake, first-person movement, one ice hole, one rod, one fish species, a basic catch loop, local save/load and scalable graphics settings. Multiplayer follows after the core gameplay loop is stable.
+Первый приоритет — подготовить и проверить качественную небольшую зимнюю локацию в UE 5.9, затем реализовать базовый цикл рыбалки.
 
-## Performance constraints
-The development baseline is 8 GB RAM and a Radeon RX 470. Avoid making Nanite/Lumen mandatory. Provide low scalability settings, conservative texture memory, simple shadow options and an adjustable resolution scale.
+## Визуальный план
+См. [Docs/ART_DIRECTION_AND_ASSETS_RU.md](Docs/ART_DIRECTION_AND_ASSETS_RU.md): требования к льду, снегу, берегу, лесу, атмосфере, производительности и список подходящих ресурсов.
+
+## План реализации
+- M0: проверить структуру проекта, карту, контроллер и сборку UE 5.9.
+- M1: небольшая игровая локация, ходьба, лунка, удочка и одна рыба.
+- M2: инвентарь, экономика, магазины и сохранения.
+- M3: графические настройки и оптимизация.
+- M4: дополнительные водоёмы, погода, выживание и транспорт.
+- M5: сетевые сессии и система друзей.
+
+## Ограничения производительности
+Nanite и Lumen не обязательны. Использовать LOD, инстансинг, разумный бюджет текстур, масштабируемые тени и эффекты. Производительность должна быть измерена на реальной RX 470; обещать FPS до тестирования нельзя.
+
+## Сборка
+Для полноценной Windows-сборки требуется Windows-машина с Unreal Engine 5.9 и соответствующим Visual Studio C++ toolchain. Облачная Windows-сборка в текущем рабочем процессе пока не подтверждена.
