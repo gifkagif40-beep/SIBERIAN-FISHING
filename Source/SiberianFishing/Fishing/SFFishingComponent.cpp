@@ -38,7 +38,16 @@ bool USFFishingComponent::SetBait(FName BaitId)
 
 bool USFFishingComponent::SetTargetSpecies(USFFishSpeciesData* Species)
 {
-    if (State != ESFFishingState::Prepared || !IsValid(Species) || (Species->bProtectedSpecies || Species->Rarity == ESFFishRarity::Protected) || !Species->ValidHabitats.Contains(CurrentWaterbodyType))
+    if (State != ESFFishingState::Prepared || !IsValid(Species) || !Species->ValidHabitats.Contains(CurrentWaterbodyType))
+    {
+        return false;
+    }
+
+    // Protected species are catchable, but their encounter chance is deliberately tiny.
+    // This roll happens once when the species is selected for a fishing attempt.
+    constexpr float ProtectedSpeciesEncounterChance = 0.0001f; // 1 in 10,000
+    const bool bProtectedSpecies = Species->bProtectedSpecies || Species->Rarity == ESFFishRarity::Protected;
+    if (bProtectedSpecies && FMath::FRand() >= ProtectedSpeciesEncounterChance)
     {
         return false;
     }
@@ -61,7 +70,7 @@ bool USFFishingComponent::LowerLine(float DepthMeters)
 
 bool USFFishingComponent::ReportBite(float InFishStrength)
 {
-    if (State != ESFFishingState::WaitingForBite || !IsValid(TargetSpecies) || (TargetSpecies->bProtectedSpecies || TargetSpecies->Rarity == ESFFishRarity::Protected))
+    if (State != ESFFishingState::WaitingForBite || !IsValid(TargetSpecies))
     {
         return false;
     }
@@ -140,7 +149,7 @@ void USFFishingComponent::SetState(ESFFishingState NewState)
 
 void USFFishingComponent::CompleteCatch()
 {
-    if (!IsValid(TargetSpecies) || TargetSpecies->bProtectedSpecies || TargetSpecies->Rarity == ESFFishRarity::Protected)
+    if (!IsValid(TargetSpecies))
     {
         EscapeFish();
         return;
