@@ -146,8 +146,16 @@ void USFFishingComponent::CompleteCatch()
         return;
     }
 
-    const float Length = FMath::FRandRange(TargetSpecies->MinLengthCm, TargetSpecies->MaxLengthCm);
-    const float Weight = FMath::FRandRange(TargetSpecies->MinWeightKg, TargetSpecies->MaxWeightKg);
+    const float SafeMinLength = FMath::Min(TargetSpecies->MinLengthCm, TargetSpecies->MaxLengthCm);
+    const float SafeMaxLength = FMath::Max(TargetSpecies->MinLengthCm, TargetSpecies->MaxLengthCm);
+    const float Length = FMath::FRandRange(SafeMinLength, SafeMaxLength);
+    const float LengthAlpha = FMath::Clamp(
+        (Length - SafeMinLength) / FMath::Max(SafeMaxLength - SafeMinLength, 1.0f), 0.0f, 1.0f);
+    const float SafeMinWeight = FMath::Min(TargetSpecies->MinWeightKg, TargetSpecies->MaxWeightKg);
+    const float SafeMaxWeight = FMath::Max(TargetSpecies->MinWeightKg, TargetSpecies->MaxWeightKg);
+    const float AllometricWeight = FMath::Lerp(SafeMinWeight, SafeMaxWeight, FMath::Pow(LengthAlpha, 2.8f));
+    const float Weight = FMath::Clamp(
+        AllometricWeight * FMath::FRandRange(0.94f, 1.06f), SafeMinWeight, SafeMaxWeight);
     SetState(ESFFishingState::Landed);
     OnFishLanded.Broadcast(TargetSpecies, Length, Weight);
 }
