@@ -44,7 +44,7 @@ public:
     float FightProgress = 0.0f;
 
     UFUNCTION(BlueprintCallable, Category="Fishing")
-    bool PrepareFishing();
+    bool PrepareFishing(ESFWaterbodyType WaterbodyType);
 
     UFUNCTION(BlueprintCallable, Category="Fishing")
     bool SetBait(FName BaitId);
@@ -75,6 +75,7 @@ private:
     TObjectPtr<USFFishSpeciesData> TargetSpecies = nullptr;
 
     float CurrentDepthMeters = 0.0f;
+    ESFWaterbodyType CurrentWaterbodyType = ESFWaterbodyType::SmallLake;
     float FishStrength = 0.5f;
 
     void SetState(ESFFishingState NewState);
