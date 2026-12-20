@@ -5,6 +5,7 @@
 #include "SFSaveGameSubsystem.generated.h"
 
 class USFFishingSaveGame;
+class USFFishSpeciesData;
 
 UCLASS()
 class SIBERIANFISHING_API USFSaveGameSubsystem : public UGameInstanceSubsystem
@@ -21,6 +22,9 @@ public:
     UFUNCTION(BlueprintCallable, Category="Save")
     bool LoadProgress();
 
+    UFUNCTION(BlueprintCallable, Category="Save")
+    bool RecordCatch(USFFishSpeciesData* Species, float LengthCm, float WeightKg, FName WaterbodyId);
+
     UFUNCTION(BlueprintPure, Category="Save")
     USFFishingSaveGame* GetSaveData() const;
 
@@ -28,7 +32,7 @@ private:
     UPROPERTY()
     TObjectPtr<USFFishingSaveGame> SaveData = nullptr;
 
-    UPROPERTY(Config)
+    UPROPERTY()
     FString SaveSlotName = TEXT("SiberianFishing_Profile_01");
 
     int32 UserIndex = 0;
