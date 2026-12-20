@@ -38,7 +38,7 @@ bool USFFishingComponent::SetBait(FName BaitId)
 
 bool USFFishingComponent::SetTargetSpecies(USFFishSpeciesData* Species)
 {
-    if (State != ESFFishingState::Prepared || !IsValid(Species) || Species->bProtectedSpecies || !Species->ValidHabitats.Contains(CurrentWaterbodyType))
+    if (State != ESFFishingState::Prepared || !IsValid(Species) || (Species->bProtectedSpecies || Species->Rarity == ESFFishRarity::Protected) || !Species->ValidHabitats.Contains(CurrentWaterbodyType))
     {
         return false;
     }
@@ -61,7 +61,7 @@ bool USFFishingComponent::LowerLine(float DepthMeters)
 
 bool USFFishingComponent::ReportBite(float InFishStrength)
 {
-    if (State != ESFFishingState::WaitingForBite || !IsValid(TargetSpecies) || TargetSpecies->bProtectedSpecies)
+    if (State != ESFFishingState::WaitingForBite || !IsValid(TargetSpecies) || (TargetSpecies->bProtectedSpecies || TargetSpecies->Rarity == ESFFishRarity::Protected))
     {
         return false;
     }
