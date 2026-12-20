@@ -2,6 +2,7 @@
 
 #include "Kismet/GameplayStatics.h"
 #include "SFFishingSaveGame.h"
+#include "../Fish/SFFishSpeciesData.h"
 
 void USFSaveGameSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
@@ -51,6 +52,23 @@ bool USFSaveGameSubsystem::LoadProgress()
 
     SaveData = LoadedSave;
     return true;
+}
+
+bool USFSaveGameSubsystem::RecordCatch(USFFishSpeciesData* Species, float LengthCm, float WeightKg, FName WaterbodyId)
+{
+    if (!IsValid(SaveData) || !IsValid(Species) || Species->bProtectedSpecies || Species->Rarity == ESFFishRarity::Protected || LengthCm <= 0.0f || WeightKg <= 0.0f)
+    {
+        return false;
+    }
+
+    FSFCatchRecord Record;
+    Record.Species = Species;
+    Record.LengthCm = LengthCm;
+    Record.WeightKg = WeightKg;
+    Record.WaterbodyId = WaterbodyId;
+    Record.CaughtAtUtc = FDateTime::UtcNow();
+    SaveData->CatchJournal.Add(Record);
+    return SaveProgress();
 }
 
 USFFishingSaveGame* USFSaveGameSubsystem::GetSaveData() const
