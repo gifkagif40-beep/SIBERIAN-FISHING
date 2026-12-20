@@ -140,7 +140,7 @@ void USFFishingComponent::SetState(ESFFishingState NewState)
 
 void USFFishingComponent::CompleteCatch()
 {
-    if (!IsValid(TargetSpecies) || TargetSpecies->bProtectedSpecies)
+    if (!IsValid(TargetSpecies) || TargetSpecies->bProtectedSpecies || TargetSpecies->Rarity == ESFFishRarity::Protected)
     {
         EscapeFish();
         return;
