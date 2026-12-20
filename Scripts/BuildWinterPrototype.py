@@ -36,10 +36,12 @@ def main():
     cube = load_mesh("/Engine/BasicShapes/Cube.Cube")
     cylinder = load_mesh("/Engine/BasicShapes/Cylinder.Cylinder")
     cone = load_mesh("/Engine/BasicShapes/Cone.Cone")
+    sphere = load_mesh("/Engine/BasicShapes/Sphere.Sphere")
 
-    # Large snowy ground and a frozen lake slab. Materials are placeholders.
+    # Large snowy ground and a clearly raised oval frozen-lake surface.
+    # The sphere is flattened to create a rounded shoreline silhouette.
     spawn_mesh(cube, "Snow Ground", (0, 0, -80), (180, 180, 1))
-    spawn_mesh(cube, "Frozen Lake", (0, 0, -35), (95, 70, 0.12))
+    spawn_mesh(sphere, "Frozen Lake", (0, 0, -12), (95, 70, 0.22))
 
     # Shoreline snow banks around the lake.
     for i, x in enumerate([-10500, 10500]):
