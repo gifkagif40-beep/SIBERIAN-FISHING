@@ -62,7 +62,7 @@ bool USFSaveGameSubsystem::LoadProgress()
 
 bool USFSaveGameSubsystem::RecordCatch(USFFishSpeciesData* Species, float LengthCm, float WeightKg, FName WaterbodyId)
 {
-    if (!IsValid(SaveData) || !IsValid(Species) || Species->bProtectedSpecies || Species->Rarity == ESFFishRarity::Protected || LengthCm <= 0.0f || WeightKg <= 0.0f)
+    if (!IsValid(SaveData) || !IsValid(Species) || LengthCm <= 0.0f || WeightKg <= 0.0f)
     {
         return false;
     }
