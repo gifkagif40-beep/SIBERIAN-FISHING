@@ -7,7 +7,7 @@ USFFishingComponent::USFFishingComponent()
     PrimaryComponentTick.bCanEverTick = false;
 }
 
-bool USFFishingComponent::PrepareFishing()
+bool USFFishingComponent::PrepareFishing(ESFWaterbodyType WaterbodyType)
 {
     if (State != ESFFishingState::Idle && State != ESFFishingState::Landed && State != ESFFishingState::Escaped)
     {
@@ -17,6 +17,7 @@ bool USFFishingComponent::PrepareFishing()
     CurrentBaitId = NAME_None;
     TargetSpecies = nullptr;
     CurrentDepthMeters = 0.0f;
+    CurrentWaterbodyType = WaterbodyType;
     FishStrength = 0.5f;
     LineTension = 0.0f;
     FightProgress = 0.0f;
@@ -37,7 +38,7 @@ bool USFFishingComponent::SetBait(FName BaitId)
 
 bool USFFishingComponent::SetTargetSpecies(USFFishSpeciesData* Species)
 {
-    if (State != ESFFishingState::Prepared || !IsValid(Species) || Species->bProtectedSpecies)
+    if (State != ESFFishingState::Prepared || !IsValid(Species) || Species->bProtectedSpecies || !Species->ValidHabitats.Contains(CurrentWaterbodyType))
     {
         return false;
     }
