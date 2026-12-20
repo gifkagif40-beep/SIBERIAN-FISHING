@@ -3,6 +3,7 @@
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
+#include "Engine/World.h"
 #include "../Interaction/SFInteractable.h"
 
 ASFisherCharacter::ASFisherCharacter()
