@@ -7,11 +7,17 @@
 void USFSaveGameSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
     Super::Initialize(Collection);
-    if (!LoadProgress())
+    if (UGameplayStatics::DoesSaveGameExist(SaveSlotName, UserIndex))
     {
-        CreateFreshSave();
-        SaveProgress();
+        if (!LoadProgress())
+        {
+            UE_LOG(LogTemp, Error, TEXT("SIBERIAN FISHING: existing save could not be loaded. It was left untouched."));
+        }
+        return;
     }
+
+    CreateFreshSave();
+    SaveProgress();
 }
 
 void USFSaveGameSubsystem::Deinitialize()
