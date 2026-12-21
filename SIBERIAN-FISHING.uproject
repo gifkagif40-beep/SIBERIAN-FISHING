@@ -2,14 +2,7 @@
   "FileVersion": 3,
   "EngineAssociation": "5.9",
   "Category": "Games",
-  "Description": "SIBERIAN FISHING - realistic Siberian winter fishing simulator",
-  "Modules": [
-    {
-      "Name": "SiberianFishing",
-      "Type": "Runtime",
-      "LoadingPhase": "Default"
-    }
-  ],
+  "Description": "SIBERIAN FISHING - Blueprint-only Unreal Engine project",
   "Plugins": [
     { "Name": "EnhancedInput", "Enabled": true }
   ]
