@@ -54,16 +54,16 @@ def spawn_proc(label, location, material, collision=False):
     a = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.Actor, location, unreal.Rotator(0,0,0))
     a.set_actor_label(label)
     c = a.add_component_by_class(PROC, False, unreal.Transform(), False)
-    c.set_mobility(unreal.ComponentMobility.STATIC)
+    c.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
     c.set_material(0, material)
     c.set_collision_enabled(unreal.CollisionEnabled.QUERY_AND_PHYSICS if collision else unreal.CollisionEnabled.NO_COLLISION)
     return a, c
 
 def mesh_section(comp, idx, verts, tris, uvs=None, collision=False):
-    normals = [unreal.Vector(0,0,1) for _ in verts]
+    normals = []
     uv = uvs if uvs else [unreal.Vector2D(0,0) for _ in verts]
     cols = [unreal.LinearColor(1,1,1,1) for _ in verts]
-    tangents = [unreal.ProcMeshTangent(1,0,0) for _ in verts]
+    tangents = []
     comp.create_mesh_section_linear_color(idx, verts, tris, normals, uv, [], [], [], cols, tangents, collision, False)
 
 def height(x, y):
