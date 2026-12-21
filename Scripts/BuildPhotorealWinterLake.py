@@ -6,7 +6,7 @@
 import unreal, math, random
 
 random.seed(7319)
-LEVEL = "/Game/SF/Maps/L_SiberianLake_Procedural"
+LEVEL = "/Game/SF/Maps/L_SiberianLake_Procedural_V2"
 ROOT = "/Game/SF"
 PROC = unreal.ProceduralMeshComponent
 
@@ -55,10 +55,18 @@ def make_material(name, color, roughness, metallic=0.0, noise_scale=1.0, noise_s
     return m
 
 def spawn_proc(label, location, material, collision=False):
+    # UE Python does not expose Actor.add_component_by_class on every Actor wrapper.
+    # Construct the component with the actor as its Outer and make it the root.
     a = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.Actor, location, unreal.Rotator(0,0,0))
+    if not a:
+        raise RuntimeError("Could not spawn actor for " + label)
     a.set_actor_label(label)
-    c = a.add_component_by_class(PROC, False, unreal.Transform(), False)
+    c = unreal.new_object(PROC, outer=a, name="GeneratedProceduralMesh")
+    if not c:
+        raise RuntimeError("Could not create ProceduralMeshComponent for " + label)
+    a.set_editor_property("root_component", c)
     c.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
+    c.register_component()
     c.set_material(0, material)
     c.set_collision_enabled(unreal.CollisionEnabled.QUERY_AND_PHYSICS if collision else unreal.CollisionEnabled.NO_COLLISION)
     return a, c
@@ -243,7 +251,7 @@ def main():
         raise RuntimeError("Procedural Mesh Component plugin is not loaded. Restart UE after enabling it in the .uproject.")
     unreal.EditorAssetLibrary.make_directory(ROOT + "/Maps")
     unreal.EditorAssetLibrary.make_directory(ROOT + "/Materials")
-    log("Creating new level: " + LEVEL)
+    log("Creating new level: " + LEVEL + " (previous failed level is left untouched)")
     unreal.EditorLevelLibrary.new_level(LEVEL)
     log("Creating material set...")
     snow=make_material("M_Snow_Powder",unreal.LinearColor(.72,.80,.86,1),.94,0,2.0,.045)
