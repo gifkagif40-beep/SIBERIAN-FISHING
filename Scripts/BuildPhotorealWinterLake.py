@@ -131,9 +131,9 @@ def build_forest(bark_mat, needle_mat, snow_mat):
     bv,bt,nv,nt,sv,st=[],[],[],[],[],[]
     count=0
     # irregular clusters on the far shore; leave an open fishing access corridor.
-    for row in range(5):
-        for col in range(30):
-            ang=2*math.pi*col/30 + random.uniform(-.11,.11)
+    for row in range(4):
+        for col in range(24):
+            ang=2*math.pi*col/24 + random.uniform(-.11,.11)
             radius=random.uniform(14800,20200) + row*850
             x=math.cos(ang)*radius + random.uniform(-700,700)
             y=math.sin(ang)*radius*.76 + random.uniform(-650,650)
@@ -144,11 +144,11 @@ def build_forest(bark_mat, needle_mat, snow_mat):
             z=max(0,height(x,y))+15
             add_cylinder(bv,bt,(x,y,z),(x+random.uniform(-35,35),y+random.uniform(-35,35),z+h),random.uniform(18,34),4,8)
             # 9-13 whorls, each with 5-7 drooping boughs.
-            whorls=random.randint(9,13)
+            whorls=random.randint(8,11)
             for w in range(whorls):
                 wz=z+h*(.25+.68*w/whorls)
                 radius_bough=(h*.30)*(1-w/whorls)**.85
-                for b in range(random.randint(5,7)):
+                for b in range(random.randint(5,6)):
                     a=2*math.pi*b/6 + w*.41 + random.uniform(-.2,.2)
                     length=radius_bough*random.uniform(.72,1.12)
                     ex=x+math.cos(a)*length
@@ -157,8 +157,8 @@ def build_forest(bark_mat, needle_mat, snow_mat):
                     thick=random.uniform(5,10)
                     add_cylinder(bv,bt,(x,y,wz),(ex,ey,ez),thick,2,5)
                     # needle sprays: layered triangular cards following each bough
-                    for q in range(8):
-                        f=.18+q*.095
+                    for q in range(5):
+                        f=.18+q*.16
                         cx=x+(ex-x)*f; cy=y+(ey-y)*f; cz=wz+(ez-wz)*f
                         spread=length*(.12+.05*random.random())
                         for side in (-1,1):
@@ -184,7 +184,7 @@ def build_forest(bark_mat, needle_mat, snow_mat):
 def build_rocks(material):
     actor,comp=spawn_proc("Shore | irregular glacial boulders",unreal.Vector(0,0,0),material)
     v,t=[],[]
-    for i in range(170):
+    for i in range(110):
         a=random.uniform(0,2*math.pi)
         r=random.uniform(11800,16400)
         x=math.cos(a)*r; y=math.sin(a)*r*.74
@@ -211,7 +211,7 @@ def build_ice(material, snow_material):
     def ice_z(x,y):
         return 34 + 8*math.sin(x*.0007)*math.sin(y*.0006) + 2.5*math.sin(x*.002+y*.001)
     a,c=spawn_proc("Lake | thick clear blue ice surface",unreal.Vector(0,0,0),material,True)
-    v,t,uv=grid_mesh(-17000,17000,-13200,13200,160,124,ice_z,inside)
+    v,t,uv=grid_mesh(-17000,17000,-13200,13200,128,100,ice_z,inside)
     mesh_section(c,0,v,t,uv,True)
     # Snow drifts are mesh ribbons and patches, not a single flat white disc.
     sv,st=[],[]
@@ -245,7 +245,7 @@ def main():
     needles=make_material("M_Spruce_Needles",unreal.LinearColor(.018,.075,.058,1),.88,0,3.0,.035)
     boulder=make_material("M_Granite_SnowStone",unreal.LinearColor(.20,.24,.25,1),.91,0,2.0,.045)
     terrain_actor,terrain=spawn_proc("Landscape | glacial basin and rolling taiga",unreal.Vector(0,0,0),earth,True)
-    v,t,uv=grid_mesh(-21000,21000,-21000,21000,160,160,height)
+    v,t,uv=grid_mesh(-21000,21000,-21000,21000,128,128,height)
     mesh_section(terrain,0,v,t,uv,True)
     build_ice(ice,snow)
     build_forest(bark,needles,snow)
@@ -270,7 +270,7 @@ def main():
     fc.set_editor_property("fog_height_falloff",0.22)
     try: fc.set_editor_property("volumetric_fog",True)
     except Exception: pass
-    unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(0,-15800,180),unreal.Rotator(0,90,0))
+    unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(0,-16900,850),unreal.Rotator(0,90,0))
     unreal.EditorLevelLibrary.save_current_level()
     unreal.EditorAssetLibrary.save_directory(ROOT, only_if_is_dirty=False, recursive=True)
     log("New level saved: "+LEVEL)
