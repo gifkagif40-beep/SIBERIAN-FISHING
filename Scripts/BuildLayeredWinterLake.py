@@ -151,16 +151,16 @@ def main():
 
     # Rocks and gravel silhouettes visible through the clear water and ice.
     rock_positions = [
-        (-5200,-2600,-205,170), (-3800,900,-210,120), (-900,-3800,-208,190),
-        (1300,-1700,-195,130), (3600,1700,-210,210), (5600,-500,-200,150),
-        (-2500,3800,-210,140), (2500,4300,-212,110), (7000,2600,-208,170),
-        (-6800,1500,-205,130), (500,-5200,-205,100), (4400,-4200,-208,160)
+        (-5200,-2600,-220,170), (-3800,900,-220,120), (-900,-3800,-220,190),
+        (1300,-1700,-220,130), (3600,1700,-220,210), (5600,-500,-220,150),
+        (-2500,3800,-220,140), (2500,4300,-220,110), (7000,2600,-220,170),
+        (-6800,1500,-220,130), (500,-5200,-220,100), (4400,-4200,-220,160)
     ]
     for i,(x,y,z,s) in enumerate(rock_positions):
-        spawn(sphere, "Underwater stone %02d" % i, (x,y,z), (s/50, s/55, s/65), rock)
+        spawn(sphere, "Underwater stone %02d" % i, (x,y,z), (s/75, s/80, s/100), rock)
 
     # Water body between bed and ice. A flattened volume, not a surface plane.
-    spawn(cube, "Clear water volume", (0,0,-115), (90,66,0.78), water)
+    spawn(cube, "Clear water volume", (0,0,-120), (90,66,1.10), water)
 
     # Thin translucent ice sheet above water. Separate from the water volume.
     spawn(cube, "Transparent blue ice sheet", (0,0,-4), (91,67,0.075), ice)
