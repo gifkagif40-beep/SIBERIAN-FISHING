@@ -17,12 +17,16 @@ def make_material(name, color, roughness, metallic=0.0, noise_scale=1.0, noise_s
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
     path = ROOT + "/Materials/" + name
-    m = assets.load_asset(path)
-    if m:
-        return m
+    # Avoid noisy LoadAsset failed errors for assets that do not exist yet.
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        m = assets.load_asset(path)
+        if m:
+            return m
+        raise RuntimeError("Material exists but could not be loaded: " + path)
+    log("Creating material: " + name)
     m = tools.create_asset(name, ROOT + "/Materials", unreal.Material, unreal.MaterialFactoryNew())
     if not m:
-        raise RuntimeError("Cannot create material " + name)
+        raise RuntimeError("Cannot create material " + name + " in " + ROOT + "/Materials")
     base = unreal.MaterialEditingLibrary.create_material_expression(m, unreal.MaterialExpressionVectorParameter, -500, 0)
     base.set_editor_property("parameter_name", "Tint")
     base.set_editor_property("default_value", color)
@@ -239,19 +243,26 @@ def main():
         raise RuntimeError("Procedural Mesh Component plugin is not loaded. Restart UE after enabling it in the .uproject.")
     unreal.EditorAssetLibrary.make_directory(ROOT + "/Maps")
     unreal.EditorAssetLibrary.make_directory(ROOT + "/Materials")
+    log("Creating new level: " + LEVEL)
     unreal.EditorLevelLibrary.new_level(LEVEL)
+    log("Creating material set...")
     snow=make_material("M_Snow_Powder",unreal.LinearColor(.72,.80,.86,1),.94,0,2.0,.045)
     ice=make_material("M_Ice_Glacial",unreal.LinearColor(.035,.12,.19,1),.19,.04,3.0,.018)
     earth=make_material("M_Tundra_SnowGround",unreal.LinearColor(.31,.37,.38,1),.98,0,2.0,.06)
     bark=make_material("M_Spruce_Bark",unreal.LinearColor(.105,.060,.036,1),.91,0,2.0,.02)
     needles=make_material("M_Spruce_Needles",unreal.LinearColor(.018,.075,.058,1),.88,0,3.0,.035)
     boulder=make_material("M_Granite_SnowStone",unreal.LinearColor(.20,.24,.25,1),.91,0,2.0,.045)
+    log("Materials ready. Building terrain mesh...")
     terrain_actor,terrain=spawn_proc("Landscape | glacial basin and rolling taiga",unreal.Vector(0,0,0),earth,True)
     v,t,uv=grid_mesh(-21000,21000,-21000,21000,128,128,height)
     mesh_section(terrain,0,v,t,uv,True)
+    log("Terrain mesh created. Building lake ice...")
     build_ice(ice,snow)
+    log("Ice created. Building taiga...")
     build_forest(bark,needles,snow)
+    log("Taiga created. Building shore rocks...")
     build_rocks(boulder)
+    log("Environment geometry complete. Adding lighting...")
     # Winter lighting and atmospheric depth.
     sun=unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.DirectionalLight,unreal.Vector(0,0,8000),unreal.Rotator(-24,-38,0))
     sun.set_actor_label("Winter sun | soft overcast")
@@ -273,6 +284,7 @@ def main():
     try: fc.set_editor_property("volumetric_fog",True)
     except Exception: pass
     unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.PlayerStart,unreal.Vector(0,-16900,850),unreal.Rotator(0,90,0))
+    log("Saving generated level...")
     unreal.EditorLevelLibrary.save_current_level()
     unreal.EditorAssetLibrary.save_directory(ROOT, only_if_is_dirty=False, recursive=True)
     log("New level saved: "+LEVEL)
