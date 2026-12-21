@@ -237,6 +237,8 @@ def build_ice(material, snow_material):
 def main():
     if not hasattr(unreal, "ProceduralMeshComponent"):
         raise RuntimeError("Procedural Mesh Component plugin is not loaded. Restart UE after enabling it in the .uproject.")
+    unreal.EditorAssetLibrary.make_directory(ROOT + "/Maps")
+    unreal.EditorAssetLibrary.make_directory(ROOT + "/Materials")
     unreal.EditorLevelLibrary.new_level(LEVEL)
     snow=make_material("M_Snow_Powder",unreal.LinearColor(.72,.80,.86,1),.94,0,2.0,.045)
     ice=make_material("M_Ice_Glacial",unreal.LinearColor(.035,.12,.19,1),.19,.04,3.0,.018)
